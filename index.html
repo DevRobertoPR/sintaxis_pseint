@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guía 6: Lógica, algoritmos y sintaxis de PSeInt, paso a paso.">
+  <title>Lógica y PSeInt</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Barra fina de progreso de lectura de la sección actual -->
+  <div class="scroll-progress" aria-hidden="true"><div id="scrollBar"></div></div>
+
+  <!-- ================= MENÚ LATERAL ================= -->
+  <aside id="sidebar" class="sidebar" aria-label="Menú de temas">
+    <div class="brand">
+      <h2 class="brand-title">Lógica y PSeInt</h2>
+      <p class="brand-sub">Guía 6 · PSeInt</p>
+    </div>
+    <nav class="nav" aria-label="Temas de la guía">
+      <!-- El menú se genera desde script.js a partir de las secciones -->
+      <ul id="navList" class="nav-list"></ul>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="sidebar-progress-text"><span>Tu avance</span><span id="sideProgressText">0%</span></div>
+      <div class="meter" role="progressbar" aria-label="Avance total" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sideMeter">
+        <div class="meter-fill" id="sideMeterFill"></div>
+      </div>
+      <p class="sidebar-detail" id="sideDetail"></p>
+      <button type="button" class="link-btn" id="resetBtn">Reiniciar mi progreso</button>
+    </div>
+  </aside>
+  <div id="overlay" class="overlay"></div>
+
+  <!-- ================= CONTENIDO PRINCIPAL ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button type="button" id="menuBtn" class="menu-btn" aria-label="Abrir menú de temas" aria-controls="sidebar" aria-expanded="false">☰</button>
+      <div class="topbar-title" id="topbarTitle">Lógica y PSeInt</div>
+      <div class="topbar-progress">
+        <span id="topProgressText">0%</span>
+        <div class="meter"><div class="meter-fill" id="topMeterFill"></div></div>
+      </div>
+    </header>
+
+    <main class="content" id="main">
+      <noscript>
+        <div class="callout warn"><strong>Se necesita JavaScript.</strong> Activa JavaScript en tu navegador para ver la guía.</div>
+      </noscript>
+
+      <section class="panel" id="modulo-1" data-nav="Conceptos fundamentales de programación" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 1</span>
+          <h1>Conceptos fundamentales de programación</h1>
+          <p class="lead">El vocabulario básico para resolver problemas con una computadora.</p>
+        </header>
+<div class="card"><h2>Cómo se relacionan los conceptos</h2><div class="flow"><div class="flow-step"><strong>Lógica</strong>Analizar el problema</div><span class="flow-arrow">→</span><div class="flow-step"><strong>Algoritmo</strong>Pasos ordenados</div><span class="flow-arrow">→</span><div class="flow-step"><strong>Pseudocódigo / diagrama</strong>Representar los pasos</div><span class="flow-arrow">→</span><div class="flow-step"><strong>Programa</strong>Código en un lenguaje</div></div><p>Primero se <strong>piensa</strong> la solución, luego se <strong>escribe</strong> como pasos y por último se <strong>programa</strong>. Los conceptos de este módulo siguen ese camino.</p></div><div class="card"><h2>1.1 Lógica</h2><p>Es la capacidad de <strong>analizar un problema</strong> y encontrar una solución mediante pasos ordenados y razonados. Analogía: antes de armar un mueble, piensas en qué orden poner las piezas.</p><p><strong>Ejemplo:</strong> determinar si una persona puede votar.</p><ol class="steps"><li>Solicitar la edad.</li><li>Comparar si la edad es mayor o igual a 18.</li><li>Si cumple, indicar que puede votar.</li><li>Si no cumple, indicar que no puede votar.</li></ol><div class="flowchart" data-flow="votar" data-cap="Diagrama de flujo: ¿puede votar?"></div><p>La lógica permite determinar qué pasos debe seguir un programa para resolver un problema.</p></div><div class="card"><h2>1.2 Algoritmo</h2><p>Es un conjunto de pasos <strong>ordenados, precisos y finitos</strong> que permiten resolver un problema. Analogía: una receta de cocina.</p><div class="table-wrap"><table><thead><tr><th>Característica</th><th>Significa</th></tr></thead><tbody><tr><td>Ordenado</td><td>Los pasos siguen una secuencia</td></tr><tr><td>Preciso</td><td>Cada paso es claro, sin ambigüedades</td></tr><tr><td>Finito</td><td>Termina en algún momento</td></tr></tbody></table></div><p><strong>Ejemplo: sumar dos números.</strong></p><ol class="steps"><li>Inicio.</li><li>Solicitar el primer número.</li><li>Solicitar el segundo número.</li><li>Sumar ambos números.</li><li>Mostrar el resultado.</li><li>Fin.</li></ol></div><div class="card"><h2>1.3 Pseudocódigo</h2><p>Representa un algoritmo con instrucciones escritas en un <strong>lenguaje sencillo y estructurado</strong>, parecido a un lenguaje de programación pero <strong>sin depender de uno específico</strong>.</p><pre data-code="psc">Proceso SumarNumeros
+    Definir num1, num2, resultado Como Entero;
+
+    Escribir "Ingresa el primer número:";
+    Leer num1;
+
+    Escribir "Ingresa el segundo número:";
+    Leer num2;
+
+    resultado &lt;- num1 + num2;
+
+    Escribir "El resultado es:", resultado;
+FinProceso</pre><div class="table-wrap"><table><thead><tr><th>Línea</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>Proceso ... FinProceso</code></td><td>Inicio y fin del algoritmo</td></tr><tr><td><code>Definir ... Como Entero;</code></td><td>Crea tres variables de tipo entero</td></tr><tr><td><code>Escribir "..."; Leer num1;</code></td><td>Muestra un mensaje y guarda lo que escribe el usuario</td></tr><tr><td><code>resultado &lt;- num1 + num2;</code></td><td>Suma y guarda el resultado</td></tr><tr><td><code>Escribir "El resultado es:", resultado;</code></td><td>Muestra el mensaje y el valor</td></tr></tbody></table></div><h3>Ejecútalo paso a paso</h3><p>Elige dos números y avanza una instrucción a la vez para ver qué pasa con las variables y la pantalla.</p><div class="trace"></div></div><div class="card"><h2>1.4 Diagrama de flujo</h2><p>Es la <strong>representación gráfica</strong> de un algoritmo mediante símbolos que indican las operaciones y el orden en que se ejecutan.</p><div class="table-wrap"><table><thead><tr><th>Símbolo</th><th>Nombre</th><th>Función</th></tr></thead><tbody><tr><td>Óvalo</td><td>Inicio / Fin</td><td>Indica dónde comienza o termina el algoritmo</td></tr><tr><td>Rectángulo</td><td>Proceso</td><td>Representa cálculos o asignaciones</td></tr><tr><td>Paralelogramo</td><td>Entrada / Salida</td><td>Permite leer o mostrar información</td></tr><tr><td>Rombo</td><td>Decisión</td><td>Evalúa una condición</td></tr><tr><td>Flecha</td><td>Línea de flujo</td><td>Indica la dirección del algoritmo</td></tr></tbody></table></div><h3>Explora los símbolos</h3><p>Pulsa cada símbolo para ver su nombre y su función.</p><div class="symlab"></div></div><div class="card"><h2>1.5 a 1.7 Lenguaje, programación y programa</h2><div class="table-wrap"><table><thead><tr><th>Concepto</th><th>Definición</th><th>Ejemplo</th></tr></thead><tbody><tr><td><strong>Lenguaje de programación</strong></td><td>Lenguaje formal para escribir instrucciones que una computadora interpreta o ejecuta</td><td>Python, Java, C, C++, JavaScript</td></tr><tr><td><strong>Programación</strong></td><td>Proceso de <em>diseñar, escribir, probar y corregir</em> instrucciones para resolver problemas</td><td>Corregir un error en una calculadora</td></tr><tr><td><strong>Programa</strong></td><td>Conjunto de instrucciones escritas en un lenguaje para realizar una tarea específica</td><td>Calculadora, sistema de inventario, aplicación bancaria, registro de alumnos</td></tr></tbody></table></div><p>Diferencia clave: <strong>programar</strong> es la actividad; el <strong>programa</strong> es el resultado.</p></div><div class="card"><h2>1.8 Variable</h2><p>Es un espacio identificado con un <strong>nombre</strong> que permite almacenar información mientras el programa se ejecuta. Analogía: una caja con etiqueta.</p><pre data-code="psc">Definir edad Como Entero;
+edad &lt;- 25;</pre><div class="table-wrap"><table><thead><tr><th>Parte</th><th>En el ejemplo</th></tr></thead><tbody><tr><td>Nombre de la variable</td><td><code>edad</code></td></tr><tr><td>Tipo de dato</td><td><code>Entero</code></td></tr><tr><td>Valor almacenado</td><td><code>25</code></td></tr></tbody></table></div></div><div class="card"><h2>1.9 Estructuras de control</h2><p>Son instrucciones que determinan el <strong>orden</strong> en que se ejecutan las operaciones de un programa.</p><div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Qué hace</th><th>Ejemplo</th></tr></thead><tbody><tr><td><strong>Secuenciales</strong></td><td>Se ejecutan una tras otra, en el orden escrito</td><td>Leer dos números y sumarlos</td></tr><tr><td><strong>Condicionales</strong></td><td>Toman decisiones según una condición</td><td>Si la edad es 18 o más, puede votar</td></tr><tr><td><strong>Repetitivas (ciclos)</strong></td><td>Ejecutan varias veces un conjunto de instrucciones</td><td>Mostrar los números del 1 al 5</td></tr></tbody></table></div></div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios 1 a 5.</div>
+      </section>
+
+      <section class="panel" id="modulo-2" data-nav="PSeInt y estructura de un algoritmo" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 2</span>
+          <h1>PSeInt y estructura de un algoritmo</h1>
+          <p class="lead">La herramienta con la que escribirás tus primeros algoritmos.</p>
+        </header>
+<div class="card"><h2>¿Qué es PSeInt?</h2><p><strong>PSeInt</strong> es una herramienta educativa para aprender <strong>lógica de programación</strong> mediante pseudocódigo y diagramas de flujo. Usa instrucciones estructuradas para representar algoritmos <strong>sin necesidad de aprender de inmediato un lenguaje de programación</strong>.</p></div><div class="card"><h2>Estructura principal</h2><pre data-code="psc">Proceso NombreDelPrograma
+
+    // Instrucciones del programa
+
+FinProceso</pre><div class="parts"><div class="part"><span class="part-token">Proceso</span><p>Indica el <strong>inicio</strong> del algoritmo, seguido de su nombre.</p></div><div class="part"><span class="part-token">// ...</span><p>Comentario: PSeInt lo ignora; sirve para explicar el código.</p></div><div class="part"><span class="part-token">FinProceso</span><p>Indica el <strong>final</strong> del algoritmo.</p></div></div><div class="callout"><strong>Sobre el perfil de lenguaje:</strong> la apariencia y algunas instrucciones pueden variar según el perfil configurado en PSeInt. Por ejemplo, algunas versiones usan <code>Algoritmo ... FinAlgoritmo</code> en lugar de <code>Proceso ... FinProceso</code>, y el punto y coma <code>;</code> al final de las instrucciones puede ser opcional.</div></div><div class="card"><h2>Tu primer algoritmo</h2><pre data-code="psc">Proceso Bienvenida
+    // Muestra un mensaje en pantalla
+    Escribir "Hola, estoy aprendiendo PSeInt";
+FinProceso</pre><pre data-code="out">Hola, estoy aprendiendo PSeInt</pre><ol class="steps"><li><code>Proceso Bienvenida</code> marca el inicio y da nombre al algoritmo.</li><li>El comentario con <code>//</code> no se ejecuta.</li><li><code>Escribir</code> muestra el texto entre comillas en pantalla.</li><li><code>FinProceso</code> termina el algoritmo.</li></ol><div class="callout">PSeInt <strong>no distingue entre mayúsculas y minúsculas</strong> en las palabras reservadas: <code>Escribir</code> y <code>escribir</code> funcionan igual. Aun así, conviene escribirlas siempre igual para que el código sea legible.</div></div><div class="callout warn"><strong>Errores comunes:</strong> olvidar <code>FinProceso</code>, escribir instrucciones fuera del bloque <code>Proceso ... FinProceso</code> y olvidar cerrar las comillas de un texto.</div><div class="callout"><strong>Practica este módulo:</strong> las preguntas 9 y 10 de la evaluación final.</div>
+      </section>
+
+      <section class="panel" id="modulo-3" data-nav="Sintaxis básica: variables, entrada, salida y operaciones" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 3</span>
+          <h1>Sintaxis básica: variables, entrada, salida y operaciones</h1>
+          <p class="lead">Declarar variables, pedir datos, mostrar resultados y calcular.</p>
+        </header>
+<div class="card"><h2>Declaración de variables: Definir</h2><pre data-code="psc">Definir nombre_variable Como Tipo;</pre><div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Descripción</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>Entero</code></td><td>Números sin decimales</td><td>25</td></tr><tr><td><code>Real</code></td><td>Números con decimales</td><td>15.50</td></tr><tr><td><code>Caracter</code></td><td>Un solo carácter</td><td>'A'</td></tr><tr><td><code>Cadena</code></td><td>Texto</td><td>"Carlos"</td></tr><tr><td><code>Logico</code></td><td>Verdadero o falso</td><td>Verdadero</td></tr></tbody></table></div><pre data-code="psc">Definir edad Como Entero;
+Definir precio Como Real;
+Definir nombre Como Cadena;
+Definir inicial Como Caracter;
+Definir activo Como Logico;</pre><p>Varias variables del mismo tipo se declaran juntas:</p><pre data-code="psc">Definir num1, num2, resultado Como Entero;</pre><p>Prueba cómo PSeInt clasificaría un dato:</p><div class="typelab"></div></div><div class="card"><h2>Entrada de datos: Leer</h2><pre data-code="psc">Leer variable;</pre><pre data-code="psc">Proceso SolicitarDatos
+    Definir nombre Como Cadena;
+    Definir edad Como Entero;
+
+    Escribir "Ingresa tu nombre:";
+    Leer nombre;
+
+    Escribir "Ingresa tu edad:";
+    Leer edad;
+FinProceso</pre><pre data-code="out">Ingresa tu nombre:
+Ana
+Ingresa tu edad:
+20</pre><p><code>Escribir</code> muestra la pregunta; <code>Leer</code> espera a que el usuario escriba y guarda el dato en la variable (por eso la variable se declara antes).</p></div><div class="card"><h2>Salida de datos: Escribir</h2><pre data-code="psc">Escribir "Mensaje";
+Escribir variable;</pre><pre data-code="psc">Proceso MostrarDatos
+    Definir nombre Como Cadena;
+
+    nombre &lt;- "Carlos";
+
+    Escribir "Bienvenido al programa";
+    Escribir "Tu nombre es:", nombre;
+FinProceso</pre><pre data-code="out">Bienvenido al programa
+Tu nombre es:Carlos</pre><div class="callout warn"><strong>Ojo:</strong> al separar valores con coma, PSeInt los muestra <strong>pegados</strong>, sin espacio. Si quieres espacio, escríbelo dentro del texto: <code>"Tu nombre es: "</code>.</div></div><div class="card"><h2>Asignación: el operador <-</h2><pre data-code="psc">variable &lt;- valor;</pre><pre data-code="psc">edad &lt;- 25;
+nombre &lt;- "Carlos";
+resultado &lt;- 10 + 5;</pre><p>La flecha <code>&lt;-</code> guarda el valor de la derecha en la variable de la izquierda. También puedes usar otras variables:</p><pre data-code="psc">Definir num1, num2, suma Como Entero;
+
+num1 &lt;- 10;
+num2 &lt;- 5;
+
+suma &lt;- num1 + num2;</pre><pre data-code="out">suma vale 15</pre><div class="callout warn"><strong>No confundas:</strong> en PSeInt se <strong>asigna</strong> con <code>&lt;-</code> y se <strong>compara</strong> con <code>=</code>.</div></div><div class="card"><h2>Operadores aritméticos</h2><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Operación</th><th>Ejemplo</th><th>Resultado</th></tr></thead><tbody><tr><td><code>+</code></td><td>Suma</td><td><code>10 + 5</code></td><td>15</td></tr><tr><td><code>-</code></td><td>Resta</td><td><code>10 - 5</code></td><td>5</td></tr><tr><td><code>*</code></td><td>Multiplicación</td><td><code>10 * 5</code></td><td>50</td></tr><tr><td><code>/</code></td><td>División</td><td><code>10 / 5</code></td><td>2</td></tr><tr><td><code>^</code></td><td>Potencia</td><td><code>2 ^ 3</code></td><td>8</td></tr><tr><td><code>MOD</code></td><td>Residuo de división</td><td><code>10 MOD 3</code></td><td>1</td></tr></tbody></table></div><p><code>10 MOD 3</code> da 1 porque 3 cabe 3 veces en 10 (9) y sobra 1. Los paréntesis cambian el orden: <code>(5 + 3) * 2</code> da 16 y <code>5 + 3 * 2</code> da 11. Si una división puede dar decimales (<code>10 / 4</code> es 2.5), la variable que la guarda debe ser <code>Real</code>.</p></div><div class="callout warn"><strong>Errores comunes:</strong> usar una variable sin declararla, usar <code>=</code> en lugar de <code>&lt;-</code> para asignar, guardar un texto en una variable <code>Entero</code> y olvidar el <code>;</code> si tu perfil lo exige.</div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios 3, 5, 6 y 7.</div>
+      </section>
+
+      <section class="panel" id="modulo-4" data-nav="Estructuras condicionales en PSeInt" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 4</span>
+          <h1>Estructuras condicionales en PSeInt</h1>
+          <p class="lead">Ejecutar instrucciones solo si se cumple una condición.</p>
+        </header>
+<div class="card"><h2>Condicional Si</h2><p>Ejecuta instrucciones <strong>únicamente si la condición es verdadera</strong>.</p><pre data-code="psc">Si condicion Entonces
+    instrucciones;
+FinSi</pre><pre data-code="psc">Proceso MayorEdad
+    Definir edad Como Entero;
+
+    Escribir "Ingresa tu edad:";
+    Leer edad;
+
+    Si edad &gt;= 18 Entonces
+        Escribir "Eres mayor de edad";
+    FinSi
+FinProceso</pre><pre data-code="out">Ingresa tu edad:
+20
+Eres mayor de edad</pre><div class="flowchart" data-flow="mayoredad" data-cap="Diagrama de flujo del condicional Si"></div><p>Con una edad de 15, la condición es falsa y el programa termina sin mostrar nada más.</p></div><div class="card"><h2>Condicional Si / Sino</h2><p>Un bloque cuando la condición es verdadera y <strong>otro</strong> cuando es falsa. Siempre se ejecuta uno de los dos.</p><pre data-code="psc">Si condicion Entonces
+    instrucciones;
+Sino
+    instrucciones;
+FinSi</pre><pre data-code="psc">Proceso MayorEdad
+    Definir edad Como Entero;
+
+    Escribir "Ingresa tu edad:";
+    Leer edad;
+
+    Si edad &gt;= 18 Entonces
+        Escribir "Mayor de edad";
+    Sino
+        Escribir "Menor de edad";
+    FinSi
+FinProceso</pre><pre data-code="out">Ingresa tu edad:
+16
+Menor de edad</pre></div><div class="card"><h2>Condicional Si / Sino Si</h2><p>Se usa cuando hay que evaluar <strong>varias condiciones</strong>. Se revisan en orden y solo se ejecuta el primer bloque cuya condición sea verdadera.</p><pre data-code="psc">Proceso Calificaciones
+    Definir calificacion Como Real;
+
+    Escribir "Ingresa tu calificación:";
+    Leer calificacion;
+
+    Si calificacion &gt;= 90 Entonces
+        Escribir "Excelente";
+    Sino Si calificacion &gt;= 70 Entonces
+        Escribir "Aprobado";
+    Sino
+        Escribir "Reprobado";
+    FinSi
+FinProceso</pre><pre data-code="out">Ingresa tu calificación:
+85
+Aprobado</pre><ol class="steps"><li><code>85 &gt;= 90</code> es falso: se salta.</li><li><code>85 &gt;= 70</code> es verdadero: se muestra «Aprobado».</li><li>El <code>Sino</code> final ya no se revisa.</li></ol><div class="flowchart" data-flow="califs" data-cap="Diagrama de flujo de Si / Sino Si"></div><div class="callout"><strong>Equivalente con condiciones anidadas:</strong> si tu perfil o versión de PSeInt no acepta <code>Sino Si</code>, el mismo resultado se logra poniendo un <code>Si</code> completo dentro del <code>Sino</code>:</div><pre data-code="psc">Si calificacion &gt;= 90 Entonces
+    Escribir "Excelente";
+Sino
+    Si calificacion &gt;= 70 Entonces
+        Escribir "Aprobado";
+    Sino
+        Escribir "Reprobado";
+    FinSi
+FinSi</pre></div><div class="card"><h2>Operadores de comparación</h2><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Significado</th><th>Ejemplo (edad = 20)</th><th>Resultado</th></tr></thead><tbody><tr><td><code>=</code></td><td>Igual que</td><td><code>edad = 20</code></td><td>Verdadero</td></tr><tr><td><code>&lt;&gt;</code></td><td>Diferente de</td><td><code>edad &lt;&gt; 20</code></td><td>Falso</td></tr><tr><td><code>&gt;</code></td><td>Mayor que</td><td><code>edad &gt; 18</code></td><td>Verdadero</td></tr><tr><td><code>&lt;</code></td><td>Menor que</td><td><code>edad &lt; 18</code></td><td>Falso</td></tr><tr><td><code>&gt;=</code></td><td>Mayor o igual que</td><td><code>edad &gt;= 20</code></td><td>Verdadero</td></tr><tr><td><code>&lt;=</code></td><td>Menor o igual que</td><td><code>edad &lt;= 19</code></td><td>Falso</td></tr></tbody></table></div><pre data-code="psc">Si edad &gt;= 18 Entonces
+    Escribir "Puede ingresar";
+FinSi</pre></div><div class="card"><h2>Operadores lógicos</h2><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Significado</th></tr></thead><tbody><tr><td><code>Y</code></td><td>Ambas condiciones deben ser verdaderas</td></tr><tr><td><code>O</code></td><td>Al menos una condición debe ser verdadera</td></tr><tr><td><code>NO</code></td><td>Invierte el resultado de una condición</td></tr></tbody></table></div><pre data-code="psc">Si edad &gt;= 18 Y edad &lt;= 60 Entonces
+    Escribir "Cumple con el rango";
+FinSi</pre><pre data-code="psc">Si dia = 6 O dia = 7 Entonces
+    Escribir "Es fin de semana";
+FinSi</pre><p><code>Y</code>: con edad 25 las dos comparaciones son verdaderas y se muestra el mensaje; con 65, <code>edad &lt;= 60</code> es falsa y no. <code>O</code>: con día 6 o 7 basta una verdadera.</p><h3>Pruébalo tú</h3><p>Elige una condición, cambia la edad y mira qué valor toma cada parte y el resultado.</p><div class="condlab"></div></div><div class="callout warn"><strong>Errores comunes:</strong> olvidar <code>FinSi</code>, olvidar <code>Entonces</code>, usar <code>&lt;-</code> en lugar de <code>=</code> para comparar, y escribir <code>edad &gt;= 18 Y &lt;= 60</code> (hay que repetir <code>edad</code>).</div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios 8, 9 y 15.</div>
+      </section>
+
+      <section class="panel" id="modulo-5" data-nav="Estructuras repetitivas o ciclos en PSeInt" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 5</span>
+          <h1>Estructuras repetitivas o ciclos en PSeInt</h1>
+          <p class="lead">Repetir instrucciones: Para, Mientras y Repetir.</p>
+        </header>
+<div class="card"><h2>Ciclo Para</h2><p>Se usa cuando <strong>conocemos la cantidad de repeticiones</strong>.</p><pre data-code="psc">Para variable &lt;- inicio Hasta fin Con Paso incremento Hacer
+    instrucciones;
+FinPara</pre><pre data-code="psc">Proceso CicloPara
+    Definir i Como Entero;
+
+    Para i &lt;- 1 Hasta 5 Con Paso 1 Hacer
+        Escribir i;
+    FinPara
+FinProceso</pre><pre data-code="out">1
+2
+3
+4
+5</pre><ol class="steps"><li><code>i</code> empieza en 1 (<code>inicio</code>).</li><li>Mientras <code>i</code> no pase de 5 (<code>fin</code>), se ejecuta el bloque.</li><li>En cada vuelta <code>i</code> aumenta según el <code>Paso</code>.</li></ol><div class="callout">Si no indicas <code>Con Paso</code>, PSeInt usa un incremento de <strong>1</strong>. <strong>Importante:</strong> en PSeInt el valor final <strong>sí se incluye</strong> (<code>Hasta 5</code> llega al 5); en el <code>range()</code> de Python no.</div><div class="flowchart" data-flow="para" data-cap="Diagrama de flujo del ciclo Para"></div><h3>Pruébalo tú</h3><div class="paralab"></div></div><div class="card"><h2>Ciclo Mientras</h2><p>Repite <strong>mientras una condición sea verdadera</strong>. La condición se evalúa <strong>antes</strong> de cada vuelta; si es falsa desde el inicio, no se ejecuta ni una vez.</p><pre data-code="psc">Mientras condicion Hacer
+    instrucciones;
+FinMientras</pre><pre data-code="psc">Proceso CicloMientras
+    Definir contador Como Entero;
+
+    contador &lt;- 1;
+
+    Mientras contador &lt;= 5 Hacer
+        Escribir contador;
+        contador &lt;- contador + 1;
+    FinMientras
+FinProceso</pre><pre data-code="out">1
+2
+3
+4
+5</pre><div class="flowchart" data-flow="mientras" data-cap="Diagrama de flujo del ciclo Mientras"></div><div class="callout warn"><strong>Cuidado:</strong> si olvidas <code>contador &lt;- contador + 1</code>, la condición nunca se vuelve falsa y el ciclo es infinito.</div></div><div class="card"><h2>Ciclo Repetir / Hasta Que</h2><p>Ejecuta las instrucciones <strong>al menos una vez</strong> y después evalúa la condición. Repite hasta que la condición sea <strong>verdadera</strong>.</p><pre data-code="psc">Repetir
+    instrucciones;
+Hasta Que condicion</pre><pre data-code="psc">Proceso CicloRepetir
+    Definir numero Como Entero;
+
+    Repetir
+        Escribir "Ingresa un número positivo:";
+        Leer numero;
+    Hasta Que numero &gt; 0
+
+    Escribir "Número aceptado";
+FinProceso</pre><pre data-code="out">Ingresa un número positivo:
+-3
+Ingresa un número positivo:
+0
+Ingresa un número positivo:
+8
+Número aceptado</pre><p>Se pide el número y recién después se revisa <code>numero &gt; 0</code>. Con -3 y 0 es falso, así que repite; con 8 es verdadero y termina.</p><div class="flowchart" data-flow="repetir" data-cap="Diagrama de flujo de Repetir / Hasta Que"></div></div><div class="card"><h2>Diferencias entre los ciclos</h2><div class="table-wrap"><table><thead><tr><th>Ciclo</th><th>¿Cuándo utilizarlo?</th><th>Mínimo de ejecuciones</th><th>Repite</th></tr></thead><tbody><tr><td><strong>Para</strong></td><td>Cuando conocemos cuántas veces repetir</td><td>Según inicio y fin</td><td>Hasta llegar al final del conteo</td></tr><tr><td><strong>Mientras</strong></td><td>Cuando repetimos mientras una condición sea verdadera</td><td>0</td><td>Mientras la condición sea <strong>verdadera</strong></td></tr><tr><td><strong>Repetir</strong></td><td>Cuando necesitamos ejecutar al menos una vez y después evaluar</td><td>1</td><td>Hasta que la condición sea <strong>verdadera</strong></td></tr></tbody></table></div><h3>Compara Mientras y Repetir</h3><p>Cambia el valor inicial del contador y el límite: con un valor inicial mayor que el límite verás la diferencia.</p><div class="looplab"></div></div><div class="callout warn"><strong>Errores comunes:</strong> ciclo infinito por no actualizar la variable, olvidar <code>Hacer</code>, <code>FinPara</code> o <code>FinMientras</code>, y confundir la condición de <code>Hasta Que</code> (es la condición de <em>salida</em>, no de repetición).</div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios 10, 12, 13 y 14.</div>
+      </section>
+
+      <section class="panel" id="modulo-6" data-nav="Lectura de diagramas de flujo" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 6</span>
+          <h1>Lectura de diagramas de flujo</h1>
+          <p class="lead">Interpretar un diagrama siguiendo sus flechas y símbolos.</p>
+        </header>
+<div class="card"><h2>Cómo se lee un diagrama</h2><p>Un diagrama de flujo representa gráficamente los pasos de un algoritmo. Para interpretarlo hay que <strong>seguir las flechas</strong> y comprender qué representa cada símbolo.</p><ol class="steps"><li>Identifica el símbolo de <strong>inicio</strong>.</li><li>Sigue las flechas en el sentido indicado.</li><li>Identifica las <strong>entradas</strong> de datos.</li><li>Observa las <strong>operaciones</strong> que se realizan.</li><li>Cuando encuentres un rombo, identifica la <strong>condición</strong>.</li><li>Sigue el camino correspondiente a <strong>verdadero o falso</strong>.</li><li>Si encuentras un ciclo, identifica <strong>cuándo se repite y cuándo termina</strong>.</li><li>Localiza el símbolo de <strong>fin</strong>.</li></ol></div><div class="card"><h2>Ejemplo 1: sumar dos números</h2><p><strong>Lógica del diagrama:</strong> inicio; leer el primer número; leer el segundo; sumarlos; mostrar el resultado; fin.</p><div class="flowchart" data-flow="suma" data-cap="Diagrama de flujo: sumar dos números"></div><p><strong>Pseudocódigo equivalente:</strong></p><pre data-code="psc">Proceso Sumar
+    Definir num1, num2, resultado Como Entero;
+
+    Escribir "Ingresa el primer número:";
+    Leer num1;
+
+    Escribir "Ingresa el segundo número:";
+    Leer num2;
+
+    resultado &lt;- num1 + num2;
+
+    Escribir "Resultado:", resultado;
+FinProceso</pre><pre data-code="out">Ingresa el primer número:
+7
+Ingresa el segundo número:
+5
+Resultado:12</pre><p>No hay rombos ni ciclos: es una estructura <strong>secuencial</strong>. Cada paso corresponde a un símbolo: paralelogramos para leer y mostrar, rectángulo para calcular.</p></div><div class="card"><h2>Ejemplo 2: positivo o negativo</h2><p><strong>Lógica del diagrama:</strong> inicio; leer un número; evaluar si es mayor o igual a cero; si se cumple, mostrar «Positivo o cero»; si no, mostrar «Negativo»; fin.</p><div class="flowchart" data-flow="posneg" data-cap="Diagrama de flujo: positivo o negativo"></div><p><strong>Pseudocódigo equivalente:</strong></p><pre data-code="psc">Proceso PositivoNegativo
+    Definir numero Como Entero;
+
+    Escribir "Ingresa un número:";
+    Leer numero;
+
+    Si numero &gt;= 0 Entonces
+        Escribir "Positivo o cero";
+    Sino
+        Escribir "Negativo";
+    FinSi
+FinProceso</pre><p>El <strong>rombo</strong> es la decisión <code>Si numero &gt;= 0</code>, y sus dos salidas (Sí / No) corresponden a <code>Entonces</code> y <code>Sino</code>.</p></div><div class="card"><h2>Practica: sigue el flujo</h2><p>Con el diagrama del ejemplo 2, determina el resultado antes de abrir cada respuesta.</p><details class="reveal"><summary>Entrada: <code>-3</code></summary><div><code>-3 &gt;= 0</code> es falso: sigue la salida <em>No</em> y muestra <strong>Negativo</strong>.</div></details><details class="reveal"><summary>Entrada: <code>0</code></summary><div><code>0 &gt;= 0</code> es verdadero (el <code>&gt;=</code> incluye la igualdad): muestra <strong>Positivo o cero</strong>.</div></details><details class="reveal"><summary>Entrada: <code>12</code></summary><div><code>12 &gt;= 0</code> es verdadero: muestra <strong>Positivo o cero</strong>.</div></details><p>Los diagramas de ciclos (módulo 5) se leen igual: la flecha de <em>regreso</em> hacia el rombo indica que se repite, y la salida <em>No</em> indica cuándo termina.</p></div><div class="callout"><strong>Practica este módulo:</strong> el ejercicio 11 y la pregunta 20 de la evaluación final.</div>
+      </section>
+
+      <section class="panel" id="modulo-7" data-nav="Resumen de palabras reservadas de PSeInt" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Módulo 7</span>
+          <h1>Resumen de palabras reservadas de PSeInt</h1>
+          <p class="lead">Consulta rápida de las palabras y estructuras que ya conoces.</p>
+        </header>
+<div class="card"><h2>Palabras reservadas</h2><div class="table-wrap"><table><thead><tr><th>Palabra</th><th>Función</th></tr></thead><tbody><tr><td><code>Proceso</code></td><td>Inicia un algoritmo</td></tr><tr><td><code>FinProceso</code></td><td>Finaliza un algoritmo</td></tr><tr><td><code>Definir</code></td><td>Declara variables</td></tr><tr><td><code>Como</code></td><td>Especifica el tipo de dato</td></tr><tr><td><code>Leer</code></td><td>Solicita información</td></tr><tr><td><code>Escribir</code></td><td>Muestra información</td></tr><tr><td><code>Si</code></td><td>Evalúa una condición</td></tr><tr><td><code>Entonces</code></td><td>Indica las instrucciones si se cumple la condición</td></tr><tr><td><code>Sino</code></td><td>Indica las instrucciones alternativas</td></tr><tr><td><code>FinSi</code></td><td>Termina una estructura condicional</td></tr><tr><td><code>Para</code></td><td>Inicia un ciclo controlado</td></tr><tr><td><code>Hasta</code></td><td>Establece el límite de un ciclo Para</td></tr><tr><td><code>Con Paso</code></td><td>Establece el incremento o decremento</td></tr><tr><td><code>Hacer</code></td><td>Inicia el bloque de instrucciones</td></tr><tr><td><code>FinPara</code></td><td>Termina un ciclo Para</td></tr><tr><td><code>Mientras</code></td><td>Inicia un ciclo condicional</td></tr><tr><td><code>FinMientras</code></td><td>Termina un ciclo Mientras</td></tr><tr><td><code>Repetir</code></td><td>Inicia un ciclo que ejecuta primero las instrucciones</td></tr><tr><td><code>Hasta Que</code></td><td>Establece la condición de salida del ciclo</td></tr></tbody></table></div><div class="callout"><strong>Nota:</strong> la apariencia y algunas instrucciones disponibles pueden variar dependiendo del <strong>perfil de lenguaje</strong> configurado en PSeInt. Si algo no funciona como en esta guía, revisa el perfil en la configuración.</div></div><div class="card"><h2>Plantillas de las estructuras</h2><div class="table-wrap"><table><thead><tr><th>Estructura</th><th>Plantilla</th></tr></thead><tbody><tr><td>Algoritmo</td><td><code>Proceso Nombre</code> ... <code>FinProceso</code></td></tr><tr><td>Variable</td><td><code>Definir x Como Entero;</code></td></tr><tr><td>Entrada / salida</td><td><code>Leer x;</code> · <code>Escribir "texto", x;</code></td></tr><tr><td>Asignación</td><td><code>x &lt;- valor;</code></td></tr><tr><td>Condicional</td><td><code>Si cond Entonces</code> ... <code>Sino</code> ... <code>FinSi</code></td></tr><tr><td>Ciclo Para</td><td><code>Para i &lt;- 1 Hasta n Con Paso 1 Hacer</code> ... <code>FinPara</code></td></tr><tr><td>Ciclo Mientras</td><td><code>Mientras cond Hacer</code> ... <code>FinMientras</code></td></tr><tr><td>Ciclo Repetir</td><td><code>Repetir</code> ... <code>Hasta Que cond</code></td></tr></tbody></table></div></div><div class="card"><h2>Cómo repasar</h2><ol class="steps"><li>Cierra la guía e intenta escribir de memoria el algoritmo para sumar dos números.</li><li>Convierte un diagrama de flujo en pseudocódigo y viceversa.</li><li>Resuelve los ejercicios de nivel 3 sin consultar la pista.</li><li>Haz la evaluación final y repasa los temas que te indique.</li></ol></div><div class="callout"><strong>Practica este módulo:</strong> los ejercicios del nivel 3 y la evaluación final.</div>
+      </section>
+
+      <section class="panel" id="ejercicios" data-nav="Ejercicios de práctica" data-kind="exercises">
+        <header class="panel-head">
+          <span class="eyebrow">Práctica</span>
+          <h1>Ejercicios de práctica</h1>
+          <p class="lead">Tres niveles: comprensión, aplicación e integración. Todos son de opción múltiple, con código de ejemplo en PSeInt.</p>
+        </header>
+        <div class="callout">
+          <strong>Cómo funciona:</strong> lee el ejercicio, elige una opción y pulsa <em>Comprobar respuesta</em>. Si te atoras, usa <em>Ver pista</em>. La solución con su explicación está oculta y solo aparece si pulsas <em>Ver solución</em>. Si aciertas, el ejercicio se marca como completado; también puedes marcarlo manualmente.
+        </div>
+        <p id="exerciseSummary" class="muted"></p>
+        <div id="exerciseList"></div>
+      </section>
+
+      <!-- =====================================================
+           EVALUACIÓN FINAL (se genera desde script.js)
+           ===================================================== -->
+      <section class="panel" id="evaluacion" data-nav="Evaluación final" data-kind="quiz">
+        <header class="panel-head">
+          <span class="eyebrow">Evaluación</span>
+          <h1>Evaluación final</h1>
+          <p class="lead">Responde las preguntas de opción múltiple para comprobar lo que aprendiste.</p>
+        </header>
+        <p id="quizSummary" class="muted"></p>
+        <div id="quizBox"></div>
+      </section>
+
+      <!-- ================= NAVEGACIÓN ENTRE SECCIONES ================= -->
+      <nav class="pager" aria-label="Navegación entre secciones">
+        <button type="button" class="btn" id="prevBtn">← Anterior</button>
+        <div class="pager-mid">
+          <button type="button" class="btn btn-done" id="doneBtn">Marcar tema como completado</button>
+          <span class="muted small" id="pagerInfo"></span>
+        </div>
+        <button type="button" class="btn btn-primary" id="nextBtn">Siguiente →</button>
+      </nav>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
