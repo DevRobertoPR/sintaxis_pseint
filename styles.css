@@ -683,6 +683,8 @@ fieldset.q { min-width: 0; }
 }
 
 /* ---------- Guía 6: diagramas, probadores y práctica ---------- */
+.machine-fields { display: flex; gap: 12px; flex-wrap: wrap; }
+.machine-out { flex: 1 1 100%; }
 .flowchart { display: flex; flex-direction: column; align-items: center; overflow-x: auto; margin: 16px 0; padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
 .flowchart svg { max-width: 100%; height: auto; }
 .fc { stroke-width: 1.8; }
@@ -702,7 +704,7 @@ fieldset.q { min-width: 0; }
 .trace-line.on { background: rgba(99, 102, 241, 0.35); }
 .trace-title { font-weight: 700; color: var(--primary); }
 .trace-state { margin: 6px 0 10px; padding: 6px 10px; font: 0.85rem var(--mono); background: var(--primary-soft); border-radius: 6px; overflow-x: auto; }
-.symlab, .typelab, .condlab, .paralab, .looplab { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 12px 0; padding: 12px 14px; background: var(--primary-soft); border: 1px solid var(--border); border-radius: var(--radius); }
+.symlab, .typelab, .condlab, .paralab, .looplab, .funclab { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 12px 0; padding: 12px 14px; background: var(--primary-soft); border: 1px solid var(--border); border-radius: var(--radius); }
 .sym-row { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 100%; }
 .sym-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 8px; font: 600 0.8rem var(--font); color: var(--text); background: var(--surface); border: 2px solid var(--border); border-radius: 10px; cursor: pointer; }
 .sym-btn.on { border-color: var(--primary); background: #fff; }

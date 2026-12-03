@@ -81,7 +81,7 @@
     psc: [
       { cls: 'comment', src: '\\/\\/[^\\n]*' },
       { cls: 'string', src: '"[^"\\n]*"|\'[^\'\\n]*\'' },
-      { cls: 'keyword', src: '\\b(?:Proceso|FinProceso|Sino|MOD|Algoritmo|FinAlgoritmo|Definir|Como|Escribir|Leer|Si|Entonces|SiNo|FinSi|Segun|Hacer|De Otro Modo|FinSegun|Mientras|FinMientras|Repetir|Hasta Que|Hasta|Para|Con Paso|FinPara|Y|O|No|NO)\\b' },
+      { cls: 'keyword', src: '\\b(?:Proceso|FinProceso|SubProceso|FinSubProceso|Funcion|FinFuncion|Sino|MOD|Algoritmo|FinAlgoritmo|Definir|Como|Escribir|Leer|Si|Entonces|SiNo|FinSi|Segun|Hacer|De Otro Modo|FinSegun|Mientras|FinMientras|Repetir|Hasta Que|Hasta|Para|Con Paso|FinPara|Y|O|No|NO)\\b' },
       { cls: 'type', src: '\\b(?:Entero|Real|Caracter|Cadena|Logico)\\b' },
       { cls: 'lit', src: '\\b(?:Verdadero|Falso)\\b' },
       { cls: 'number', src: '\\b\\d+(?:\\.\\d+)?\\b' },
@@ -219,7 +219,10 @@
     [3, 'Mientras con condición falsa', '¿Qué muestra el algoritmo?', ['10', '10 11 12', 'Nada: la condición es falsa desde el inicio', 'Un ciclo infinito'], 2, 'Mientras evalúa antes de ejecutar: 10 <= 5 es falso, así que el bloque no se ejecuta.', 'Mientras revisa la condición antes de la primera vuelta.', 'contador <- 10;\n\nMientras contador <= 5 Hacer\n    Escribir contador;\n    contador <- contador + 1;\nFinMientras'],
     [3, 'Repetir se ejecuta al menos una vez', '¿Cuántas veces se escribe «Intento»?', ['0 veces', '1 vez', '2 veces', 'Infinitas veces'], 1, 'Repetir ejecuta primero el bloque y después revisa: numero vale 1 y 1 > 0 es verdadero, así que termina tras una vez.', 'La condición de Hasta Que se revisa al final.', 'numero <- 0;\n\nRepetir\n    Escribir "Intento";\n    numero <- numero + 1;\nHasta Que numero > 0'],
     [3, 'Ciclo con acumulador', '¿Qué muestra el algoritmo?', ['4', '6', '10', '24'], 2, 'suma acumula 1 + 2 + 3 + 4 = 10 (el Para incluye el 4).', 'Escribe cuánto vale suma después de cada vuelta.', 'suma <- 0;\n\nPara i <- 1 Hasta 4 Hacer\n    suma <- suma + i;\nFinPara\n\nEscribir suma;'],
-    [3, 'Algoritmo completo: votar', 'Si el usuario ingresa 18, ¿qué muestra el algoritmo?', ['Puede votar', 'No puede votar', 'No muestra nada', 'Un error'], 0, '18 >= 18 es verdadero (el >= incluye la igualdad), así que muestra «Puede votar».', 'El operador >= incluye el caso de igualdad.', 'Proceso Votar\n    Definir edad Como Entero;\n\n    Escribir "Ingresa tu edad:";\n    Leer edad;\n\n    Si edad >= 18 Entonces\n        Escribir "Puede votar";\n    Sino\n        Escribir "No puede votar";\n    FinSi\nFinProceso']
+    [3, 'Algoritmo completo: votar', 'Si el usuario ingresa 18, ¿qué muestra el algoritmo?', ['Puede votar', 'No puede votar', 'No muestra nada', 'Un error'], 0, '18 >= 18 es verdadero (el >= incluye la igualdad), así que muestra «Puede votar».', 'El operador >= incluye el caso de igualdad.', 'Proceso Votar\n    Definir edad Como Entero;\n\n    Escribir "Ingresa tu edad:";\n    Leer edad;\n\n    Si edad >= 18 Entonces\n        Escribir "Puede votar";\n    Sino\n        Escribir "No puede votar";\n    FinSi\nFinProceso'],
+    [1, 'Partes de una función', 'En el encabezado de la función, ¿qué indica `resultado <-`?', ['El nombre de la función', 'La variable cuyo valor será devuelto', 'Un parámetro', 'El tipo de dato'], 1, '`resultado` es la variable de retorno: el valor que tenga al terminar la función es el que se devuelve. El nombre es Sumar y los parámetros son a y b.', 'Es la variable que recibe el resultado a la izquierda de la flecha.', 'Funcion resultado <- Sumar(a, b)\n    resultado <- a + b;\nFinFuncion'],
+    [2, 'Llamar una función', '¿Qué muestra el algoritmo?', ['4', '8', 'Doble', 'No muestra nada'], 1, 'Doble(4) envía 4 al parámetro n, calcula 4 * 2 = 8 y lo devuelve; total guarda 8 y Escribir lo muestra.', 'Calcula lo que devuelve Doble(4) y luego mira qué se escribe.', 'Funcion r <- Doble(n)\n    r <- n * 2;\nFinFuncion\n\nProceso Principal\n    total <- Doble(4);\n    Escribir total;\nFinProceso'],
+    [3, 'Función con una condición', '¿Qué muestra el algoritmo?', ['Aprobado', 'Reprobado', '85', 'No muestra nada'], 0, 'Clasificar(85) evalúa 85 >= 70, que es verdadero, así que la variable de retorno vale «Aprobado» y eso es lo que se escribe.', 'Sigue la condición dentro de la función con el valor 85.', 'Funcion r <- Clasificar(cal)\n    Si cal >= 70 Entonces\n        r <- "Aprobado";\n    Sino\n        r <- "Reprobado";\n    FinSi\nFinFuncion\n\nProceso Principal\n    Escribir Clasificar(85);\nFinProceso']
   ];
   const EXERCISES = RAW.map(function (r, i) {
     return { id: i + 1, level: r[0], title: r[1], desc: r[2], options: r[3], answer: r[4], why: r[5], hint: r[6], code: r[7] };
@@ -249,7 +252,9 @@
     { topic: 'Ciclo Para', q: 'Si en un ciclo Para no se indica `Con Paso`, ¿cuál es el incremento?', options: ['0', '1', '2', 'Da error'], answer: 1, why: 'Por defecto PSeInt incrementa de 1 en 1.' },
     { topic: 'Ciclos Mientras y Repetir', q: '¿Qué ciclo ejecuta sus instrucciones al menos una vez?', options: ['Mientras', 'Para', 'Repetir / Hasta Que', 'Ninguno'], answer: 2, why: 'Repetir revisa la condición al final, después de ejecutar el bloque.' },
     { topic: 'Ciclos Mientras y Repetir', q: 'Si la condición de un ciclo Mientras es falsa desde el inicio, ¿cuántas veces se ejecuta?', options: ['Una vez', '0 veces', 'Infinitas veces', 'Una vez y luego termina'], answer: 1, why: 'Mientras evalúa antes de ejecutar.' },
-    { topic: 'Lectura de diagramas de flujo', q: 'Al encontrar un rombo en un diagrama, ¿qué debes hacer?', options: ['Ignorarlo', 'Identificar la condición y seguir el camino de verdadero o falso', 'Terminar el algoritmo', 'Reiniciar el diagrama'], answer: 1, why: 'El rombo es una decisión con dos salidas.' }
+    { topic: 'Lectura de diagramas de flujo', q: 'Al encontrar un rombo en un diagrama, ¿qué debes hacer?', options: ['Ignorarlo', 'Identificar la condición y seguir el camino de verdadero o falso', 'Terminar el algoritmo', 'Reiniciar el diagrama'], answer: 1, why: 'El rombo es una decisión con dos salidas.' },
+    { topic: 'Funciones y subprocesos', q: 'En `Funcion total <- SumaHasta(n)`, ¿qué es `total`?', options: ['Un parámetro', 'La variable de retorno que guarda el valor devuelto', 'El nombre del algoritmo', 'Una palabra reservada'], answer: 1, why: 'El valor de total al terminar la función es el que se devuelve a quien la llamó.' },
+    { topic: 'Funciones y subprocesos', q: 'Definir una función en PSeInt...', options: ['La ejecuta automáticamente', 'No la ejecuta: solo se ejecuta cuando se la llama', 'Hace que termine el algoritmo', 'Declara una variable'], answer: 1, why: 'La ejecución empieza en Proceso y la función corre solo cuando se la llama.' }
   ];
 
   /* =======================================================
@@ -988,6 +993,46 @@
     });
   }
 
+  // Máquina de funciones: entrada → procesamiento → resultado
+  function initFuncLab() {
+    const FUNCS = {
+      'Sumar(a, b)': { p: ['a', 'b'], d: [5, 3], proc: function (v) { return 'resultado <- ' + v[0] + ' + ' + v[1]; }, run: function (v) { return v[0] + v[1]; } },
+      'Promedio(a, b, c)': { p: ['a', 'b', 'c'], d: [8, 9, 10], proc: function (v) { return 'resultado <- (' + v.join(' + ') + ') / 3'; }, run: function (v) { return (v[0] + v[1] + v[2]) / 3; } },
+      'EsMayor(edad)': { p: ['edad'], d: [20], proc: function (v) { return 'Si ' + v[0] + ' >= 18 Entonces resultado <- Verdadero'; }, run: function (v) { return v[0] >= 18 ? 'Verdadero' : 'Falso'; } }
+    };
+    document.querySelectorAll('.funclab').forEach(function (box) {
+      box.innerHTML = '';
+      const sel = labSelect(Object.keys(FUNCS));
+      labField(box, 'función', sel);
+      const fields = el('div', 'machine-fields'), out = el('div', 'flow machine-out');
+      box.appendChild(fields);
+      box.appendChild(out);
+      let inputs = [];
+      const draw = function () {
+        const name = sel.value, f = FUNCS[name];
+        const v = inputs.map(function (i) { return parseFloat(i.value); });
+        if (v.some(isNaN)) { out.innerHTML = '<p>Escribe números en todos los campos.</p>'; return; }
+        const r = f.run(v), shown = typeof r === 'number' ? String(Math.round(r * 1e10) / 1e10) : r;
+        out.innerHTML = '<div class="flow-step"><strong>Llamada</strong>' + esc('x <- ' + name.split('(')[0] + '(' + v.join(', ') + ')') + '</div>' +
+          '<span class="flow-arrow">→</span><div class="flow-step"><strong>Procesamiento</strong>' + esc(f.proc(v)) + '</div>' +
+          '<span class="flow-arrow">→</span><div class="flow-step"><strong>Resultado devuelto</strong>' + esc(shown) + '</div>';
+      };
+      const build = function () {
+        const f = FUNCS[sel.value];
+        fields.innerHTML = '';
+        inputs = f.p.map(function (n, k) {
+          const i = labInput(String(f.d[k]), '7ch');
+          i.addEventListener('input', draw);
+          labField(fields, n, i);
+          return i;
+        });
+        draw();
+      };
+      sel.addEventListener('change', build);
+      build();
+    });
+  }
+
   /* =======================================================
      10. DIAGRAMAS DE FLUJO (SVG con símbolos convencionales)
      Pasos: ['t'|'io'|'p', texto]  óvalo, paralelogramo, rectángulo
@@ -1140,6 +1185,7 @@
     initCondLab();
     initParaLab();
     initLoopLab();
+    initFuncLab();
     renderFlows();
     updateProgress();
 
